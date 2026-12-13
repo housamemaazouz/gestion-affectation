@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Feuille journalière de gestion d'affectation : affectation automatique des agents aux postes, qualification, historique de rotation, export PNG, CSV et Excel.">
+<title>Gestion d'affectation — Feuille journalière</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link id="lien-bootstrap" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="g-barre">
+  <div class="g-barre-in">
+    <a class="g-marque" href="#feuille" aria-label="Gestion d'affectation — retour à la feuille">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.2"/><path d="M3.5 8.6h17M9.6 8.6V20"/><path d="M12.6 12.4h4.9M12.6 15.6h3.2"/></svg>
+    </a>
+    <div class="g-titre">
+      <b>Gestion d'affectation</b>
+      <span id="g-site-titre">Site de démonstration</span>
+    </div>
+    <span class="g-demo" id="g-demo" title="Jeu de démonstration : noms, équipes et postes inventés">Démo — données fictives</span>
+    <nav class="g-nav" aria-label="Sections">
+      <a class="g-nav-lien actif" href="#feuille" id="g-nav-feuille" data-nav="feuille">Feuille du jour</a>
+      <button class="g-nav-lien" type="button" id="g-agents" data-nav="agents">Agents</button>
+      <button class="g-nav-lien" type="button" id="g-postes" data-nav="postes">Postes</button>
+      <button class="g-nav-lien" type="button" id="g-aide" data-nav="aide">Aide</button>
+    </nav>
+    <div class="g-espace"></div>
+    <div class="g-actions">
+      <button class="g-btn g-btn-primaire" id="g-generer" title="Générer l'affectation du jour">
+        <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+        Générer
+      </button>
+      <button class="g-btn g-btn-fort" id="g-image" title="Enregistrer la feuille affichée en image PNG">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 15l4-4 3 3 3-3 6 6"/><circle cx="9" cy="9" r="1.2"/></svg>
+        Enregistrer en image
+      </button>
+      <button class="g-btn" id="g-imprimer" title="Imprimer la feuille">
+        <svg viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 18H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/></svg>
+        Imprimer
+      </button>
+      <button class="g-btn g-btn-icone" id="g-plus" title="Historique, exports et réglages" aria-label="Historique, exports et réglages">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="g-barre-bas">
+    <div class="g-barre-bas-in">
+      <div class="g-champ"><label for="g-date">Date</label><input type="date" id="g-date"></div>
+      <div class="g-champ"><label for="g-vacation">Vacation</label><select id="g-vacation"></select></div>
+      <div class="g-etat" id="g-etat"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="g-cadre" id="g-cadre">
+    <div id="feuille"></div>
+  </div>
+  <div class="g-reserve" id="g-reserve" hidden></div>
+  <div class="g-pied-ecran">
+    <span id="g-pied-genere"></span>
+    <span>Cliquez sur un nom, un poste ou un renfort pour modifier la feuille. Le cadenas du numéro verrouille la ligne pour la prochaine génération.</span>
+  </div>
+</main>
+
+<input type="file" id="g-fichier" accept=".json,.csv,application/json,text/csv" hidden>
+<div id="g-picker" role="dialog" aria-label="Choisir un poste"></div>
+<div class="g-backdrop" id="g-backdrop"></div>
+
+<div class="modal" id="m-agents" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">Agents et postes autorisés</h5><button class="btn-close" data-fermer aria-label="Fermer"></button></div>
+    <div class="modal-body" id="m-agents-corps"></div>
+    <div class="modal-footer">
+      <span class="small text-muted" id="m-agents-info" style="margin-right:auto"></span>
+      <button class="btn btn-sm btn-outline-secondary" data-fermer>Fermer</button>
+    </div>
+  </div></div>
+</div>
+
+<div class="modal" id="m-postes" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">Postes, effectifs et équipes</h5><button class="btn-close" data-fermer aria-label="Fermer"></button></div>
+    <div class="modal-body" id="m-postes-corps"></div>
+    <div class="modal-footer">
+      <span class="small text-muted" id="m-postes-info" style="margin-right:auto"></span>
+      <button class="btn btn-sm btn-outline-secondary" data-fermer>Fermer</button>
+    </div>
+  </div></div>
+</div>
+
+<div class="modal" id="m-plus" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">Historique, exports et réglages</h5><button class="btn-close" data-fermer aria-label="Fermer"></button></div>
+    <div class="modal-body" id="m-plus-corps"></div>
+    <div class="modal-footer"><button class="btn btn-sm btn-outline-secondary" data-fermer>Fermer</button></div>
+  </div></div>
+</div>
+
+<div class="modal" id="m-aide" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">Comment utiliser la feuille</h5><button class="btn-close" data-fermer aria-label="Fermer"></button></div>
+    <div class="modal-body g-aide" id="m-aide-corps"></div>
+    <div class="modal-footer"><button class="btn btn-sm btn-primary" data-fermer>Compris</button></div>
+  </div></div>
+</div>
+
+
+<script src="js/donnees.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
