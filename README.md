@@ -5,7 +5,7 @@ vacation, on clique sur **Générer**, et chaque poste est rempli par un agent q
 doublon et en évitant de reprendre le poste de la veille. La feuille s'imprime en A4 paysage
 ou s'enregistre en image PNG pour être envoyée telle quelle.
 
-![Feuille d'affectation générée](assets/capture-feuille.png)
+![Feuille d'affectation générée](2-capture-feuille.png)
 
 ## Ce que fait l'outil
 
@@ -26,7 +26,7 @@ ou s'enregistre en image PNG pour être envoyée telle quelle.
 
 ## Écran
 
-![Écran principal](assets/capture-ecran.png)
+![Écran principal](1-capture-ecran.png)
 
 Le bandeau porte le nom du projet et sa marque, la navigation (Feuille du jour, Agents,
 Postes, Aide), les actions (Générer, Enregistrer en image, Imprimer, ⚙), puis la date, la
@@ -58,7 +58,9 @@ index.html          la page : bandeau, feuille, fenêtres Agents / Postes / Aide
 css/style.css       la mise en forme, l'impression et l'écran
 js/donnees.js       le jeu de démonstration (équipes, postes, agents)
 js/app.js           affectation (flot maximal), édition, verrous, exports, import
-assets/             logo, favicon et captures d'écran
+assets/             logo et favicon
+1-capture-ecran.png capture d'écran de l'écran principal
+2-capture-feuille.png  capture d'écran de la feuille générée
 ```
 
 Deux bibliothèques sont chargées depuis un CDN : Bootstrap 5 (mise en page des fenêtres) et
